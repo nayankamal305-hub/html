@@ -1,0 +1,1 @@
+{"name":"token-queue-board","private":true,"type":"module","scripts":{"test":"node queue.test.js"}}
