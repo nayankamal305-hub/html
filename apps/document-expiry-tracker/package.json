@@ -1,0 +1,1 @@
+{"name":"document-expiry-tracker","private":true,"type":"module","scripts":{"test":"node expiry.test.js"}}
