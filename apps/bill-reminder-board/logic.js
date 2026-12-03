@@ -1,0 +1,4 @@
+export function normalizeBill(b){return {id:String(b.id||crypto.randomUUID()),name:String(b.name||'').trim().slice(0,60),amount:Number.isFinite(Number(b.amount))?Number(b.amount):0,dueDate:String(b.dueDate||''),category:String(b.category||'Other'),autopay:Boolean(b.autopay),paid:Boolean(b.paid)}}
+export function statusFor(date,paid,today=new Date()){if(paid)return'paid';const d=new Date(date+'T00:00:00');const t=new Date(today.getFullYear(),today.getMonth(),today.getDate());const diff=Math.ceil((d-t)/86400000);if(diff<0)return'overdue';if(diff<=7)return'due';return'upcoming'}
+export function monthlyEstimate(bills){return bills.filter(b=>!b.paid).reduce((s,b)=>s+Number(b.amount||0),0)}
+export function sortBills(bills){return [...bills].sort((a,b)=>a.dueDate.localeCompare(b.dueDate)||a.name.localeCompare(b.name))}
