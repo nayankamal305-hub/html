@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kamal's Apps</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    margin: 0; padding: 2rem 1rem 3rem;
+    max-width: 900px; margin-inline: auto;
+    line-height: 1.5;
+  }
+  h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
+  .sub { opacity: .7; margin: 0 0 1.75rem; }
+  .grid {
+    display: grid; gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+  a.card {
+    display: block; padding: 1rem 1.1rem;
+    border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+    border-radius: 12px; text-decoration: none; color: inherit;
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  a.card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgb(0 0 0 / .12); }
+  a.card h2 { font-size: 1.05rem; margin: 0 0 .3rem; }
+  a.card p { margin: 0; font-size: .9rem; opacity: .75; }
+  footer { margin-top: 2.5rem; font-size: .85rem; opacity: .6; }
+</style>
+</head>
+<body>
+<h1>Kamal's Apps</h1>
+<p class="sub">Small, privacy-first tools. Everything runs offline in your browser; nothing leaves your device.</p>
+<div class="grid">
+  <a class="card" href="apps/bill-buddy/">
+    <h2>Bill Buddy</h2>
+    <p>घर का बिजली बिल बाँटें — split a household electricity bill, offline and Hindi-first.</p>
+  </a>
+  <a class="card" href="apps/bill-reminder-board/">
+    <h2>Bill Reminder Board</h2>
+    <p>Privacy-first tracker for rent, EMIs, subscriptions and utility bills.</p>
+  </a>
+  <a class="card" href="apps/document-expiry-tracker/">
+    <h2>Document Expiry Tracker</h2>
+    <p>Reminders for expiring IDs, vehicle papers, insurance and renewals.</p>
+  </a>
+  <a class="card" href="apps/emergency-info-card/">
+    <h2>Emergency Info Card</h2>
+    <p>Essential medical info and emergency contacts, stored only on your phone.</p>
+  </a>
+  <a class="card" href="apps/feeflow/">
+    <h2>FeeFlow</h2>
+    <p>Offline-first student fee planner for tuition, hostel, exam and transport payments.</p>
+  </a>
+  <a class="card" href="apps/khata-lite/">
+    <h2>Khata Lite</h2>
+    <p>Simple offline expense tracker.</p>
+  </a>
+  <a class="card" href="apps/ration-budget-planner/">
+    <h2>Ration Budget Planner</h2>
+    <p>Household grocery budget planner for Indian kitchens.</p>
+  </a>
+  <a class="card" href="apps/scholarship-deadline-planner/">
+    <h2>Scholarship Deadline Planner</h2>
+    <p>Offline-first scholarship tracker for students.</p>
+  </a>
+  <a class="card" href="apps/token-queue-board/">
+    <h2>Token Queue Board</h2>
+    <p>Offline token queue manager for clinics, shops and service counters.</p>
+  </a>
+  <a class="card" href="apps/upi-safety-checker/">
+    <h2>UPI Safety Checker</h2>
+    <p>Checks suspicious UPI messages and links locally on your device.</p>
+  </a>
+  <a class="card" href="apps/upi-suraksha-check/">
+    <h2>UPI Suraksha Check</h2>
+    <p>Hindi-first UPI scam awareness tool — checks SMS, links and payment requests for warning signs.</p>
+  </a>
+</div>
+<footer>All apps are free and work without an account.</footer>
+</body>
+</html>

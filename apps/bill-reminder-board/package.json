@@ -1,0 +1,1 @@
+{"name":"bill-reminder-board","private":true,"type":"module","scripts":{"test":"node logic.test.js"}}
