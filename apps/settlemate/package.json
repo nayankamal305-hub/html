@@ -1,0 +1,1 @@
+{"name":"settlemate","private":true,"scripts":{"test":"node split.test.js"}}
