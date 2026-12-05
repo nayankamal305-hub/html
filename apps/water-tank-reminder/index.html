@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Water Tank Reminder</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="shell">
+<header><p class="eyebrow">Offline household tool</p><h1>Water Tank Reminder</h1><p class="sub">Plan tank fills, avoid overflow, and keep a simple household water routine.</p></header>
+<section class="card">
+<h2>Add a reminder</h2>
+<form id="reminderForm">
+<label>Tank or task name<input id="name" required maxlength="60" placeholder="Rooftop tank"></label>
+<div class="grid"><label>Next refill date<input id="date" type="date" required></label><label>Time<input id="time" type="time" required></label></div>
+<div class="grid"><label>Repeat<select id="repeat"><option value="none">One time</option><option value="daily">Daily</option><option value="weekly">Weekly</option></select></label><label>Priority<select id="priority"><option value="normal">Normal</option><option value="high">High</option></select></label></div>
+<label>Note<textarea id="note" maxlength="160" placeholder="Turn off motor after 20 minutes"></textarea></label>
+<button type="submit">Save reminder</button>
+</form>
+</section>
+<section class="card"><div class="toolbar"><h2>Upcoming</h2><button id="clearBtn" class="ghost" type="button">Clear all</button></div><div id="stats" class="stats"></div><div id="list" class="list"></div></section>
+</main>
+<script src="app.js"></script>
+</body></html>
