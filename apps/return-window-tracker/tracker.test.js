@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import { daysLeft, getStatus, summary } from "./tracker.js";
+const today = new Date("2026-12-06T12:00:00");
+assert.equal(daysLeft("2026-12-01", 7, today), 2);
+assert.equal(getStatus({purchaseDate:"2026-12-01",windowDays:7,status:"open"}, today), "urgent");
+assert.equal(getStatus({purchaseDate:"2026-11-01",windowDays:7,status:"open"}, today), "expired");
+assert.equal(getStatus({purchaseDate:"2026-12-01",windowDays:30,status:"returned"}, today), "returned");
+const s = summary([{purchaseDate:"2026-12-01",windowDays:7,status:"open"},{purchaseDate:"2026-11-01",windowDays:7,status:"open"}], today);
+assert.equal(s.urgent, 1); assert.equal(s.expired, 1);
+console.log("5 return-window checks passed");
