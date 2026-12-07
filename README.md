@@ -12,6 +12,7 @@ Small, privacy-first tools. Everything runs offline in the browser; nothing leav
 | Emergency Info Card | [apps/emergency-info-card](./apps/emergency-info-card/) |
 | FeeFlow | [apps/feeflow](./apps/feeflow/) |
 | Khata Lite | [apps/khata-lite](./apps/khata-lite/) |
+| Mandi Price Notes | [apps/mandi-price-notes](./apps/mandi-price-notes/) |
 | Ration Budget Planner | [apps/ration-budget-planner](./apps/ration-budget-planner/) |
 | Scholarship Deadline Planner | [apps/scholarship-deadline-planner](./apps/scholarship-deadline-planner/) |
 | Token Queue Board | [apps/token-queue-board](./apps/token-queue-board/) |
@@ -20,10 +21,10 @@ Small, privacy-first tools. Everything runs offline in the browser; nothing leav
 
 ## How publishing works
 
-`main` is the single deploy source. `.github/workflows/deploy-gallery.yml` runs every
-app's tests, assembles `index.html` + `apps/` and deploys it to GitHub Pages. Each app
-is served at `/html/apps/<app>/`.
+main is the single deploy source. .github/workflows/deploy-gallery.yml runs every app's tests, assembles index.html + apps/ and deploys it to GitHub Pages. Each app is served at /html/apps/<app>/.
 
-To publish a new app: add `apps/<app>/` to `main` (merge its build branch) and push.
-The old per-branch `deploy-<app>.yml` workflows are retired: they deployed one app as
-the whole site and replaced everything else.
+To publish a new app: add apps/<app>/ to main (merge its build branch) and push.
+
+## Mandi Price Notes
+
+An offline-first personal log for vegetables, groceries, and daily essentials. See the app README for local setup and testing.
