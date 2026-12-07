@@ -1,0 +1,3 @@
+export function pricePerKg(total, quantity){return quantity>0?total/quantity:0}
+export function filterEntries(entries, query){const q=query.trim().toLowerCase();return q?entries.filter(e=>(e.item+" "+e.market+" "+(e.note||"")).toLowerCase().includes(q)):entries}
+export function summary(entries){const items=new Set(entries.map(e=>e.item.toLowerCase())).size;const kg=entries.reduce((s,e)=>s+e.quantity,0);const total=entries.reduce((s,e)=>s+e.total,0);return {entries:entries.length,items,avg:kg?total/kg:0}}
