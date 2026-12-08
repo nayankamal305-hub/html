@@ -1,0 +1,1 @@
+{"name":"water-tank-reminder","private":true,"scripts":{"test":"node logic.test.js"}}

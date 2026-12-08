@@ -1,0 +1,1 @@
+{"name":"return-window-tracker","private":true,"type":"module","scripts":{"test":"node tracker.test.js"}}

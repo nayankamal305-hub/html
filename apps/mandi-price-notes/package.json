@@ -1,0 +1,1 @@
+{"name":"mandi-price-notes","private":true,"type":"module","scripts":{"test":"node logic.test.js"}}

@@ -15,6 +15,9 @@ Small, privacy-first tools. Everything runs offline in the browser; nothing leav
 | Ration Budget Planner | [apps/ration-budget-planner](./apps/ration-budget-planner/) |
 | SettleMate | [apps/settlemate](./apps/settlemate/) |
 | MeterMate | [apps/metermate](./apps/metermate/) |
+| Mandi Price Notes | [apps/mandi-price-notes](./apps/mandi-price-notes/) |
+| Return Window Tracker | [apps/return-window-tracker](./apps/return-window-tracker/) |
+| Water Tank Reminder | [apps/water-tank-reminder](./apps/water-tank-reminder/) |
 | Scholarship Deadline Planner | [apps/scholarship-deadline-planner](./apps/scholarship-deadline-planner/) |
 | Token Queue Board | [apps/token-queue-board](./apps/token-queue-board/) |
 | UPI Safety Checker | [apps/upi-safety-checker](./apps/upi-safety-checker/) |

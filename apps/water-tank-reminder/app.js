@@ -1,0 +1,9 @@
+const KEY='water-tank-reminders-v1'; const $=id=>document.getElementById(id);
+let items=JSON.parse(localStorage.getItem(KEY)||'[]');
+function save(){localStorage.setItem(KEY,JSON.stringify(items));}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){const s=summary(items); $('stats').innerHTML='<span class="stat">'+s.total+' reminder(s)</span><span class="stat">'+s.high+' high priority</span>'; const list=sortReminders(items); $('list').innerHTML=list.length?list.map(x=>'<article class="item"><div><h3>'+esc(x.name)+'</h3><div class="meta">'+esc(formatWhen(x))+' · '+esc(x.repeat)+' · '+esc(x.priority)+'</div><div>'+esc(x.note||'')+'</div></div><div class="actions"><button data-id="'+x.id+'" class="done">Done</button><button data-id="'+x.id+'" class="danger del">Delete</button></div></article>').join(''):'<p class="empty">No reminders yet.</p>';}
+$('date').value=new Date().toISOString().slice(0,10); $('time').value='07:00';
+$('reminderForm').addEventListener('submit',e=>{e.preventDefault();items.push({id:crypto.randomUUID(),name:$('name').value.trim(),date:$('date').value,time:$('time').value,repeat:$('repeat').value,priority:$('priority').value,note:$('note').value.trim()});save();e.target.reset();$('date').value=new Date().toISOString().slice(0,10);$('time').value='07:00';render();});
+$('list').addEventListener('click',e=>{const id=e.target.dataset.id;if(!id)return;items=items.filter(x=>x.id!==id);save();render();});
+$('clearBtn').addEventListener('click',()=>{if(confirm('Clear all reminders?')){items=[];save();render();}}); render();
