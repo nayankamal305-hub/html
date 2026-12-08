@@ -14,6 +14,7 @@ Small, privacy-first tools. Everything runs offline in the browser; nothing leav
 | Khata Lite | [apps/khata-lite](./apps/khata-lite/) |
 | Ration Budget Planner | [apps/ration-budget-planner](./apps/ration-budget-planner/) |
 | SettleMate | [apps/settlemate](./apps/settlemate/) |
+| MeterMate | [apps/metermate](./apps/metermate/) |
 | Scholarship Deadline Planner | [apps/scholarship-deadline-planner](./apps/scholarship-deadline-planner/) |
 | Token Queue Board | [apps/token-queue-board](./apps/token-queue-board/) |
 | UPI Safety Checker | [apps/upi-safety-checker](./apps/upi-safety-checker/) |
