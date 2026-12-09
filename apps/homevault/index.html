@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HomeVault — Home inventory</title>
+  <meta name="description" content="Offline home inventory and warranty tracker.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Privacy-first home tool</p>
+        <h1>HomeVault</h1>
+        <p class="lede">Keep a lightweight record of appliances, electronics and household items before a warranty claim or move.</p>
+      </div>
+      <button id="exportButton" class="secondary" type="button">Export backup</button>
+    </header>
+
+    <section class="stats" aria-label="Inventory summary">
+      <article><span>Total items</span><strong id="totalCount">0</strong></article>
+      <article><span>Warranty active</span><strong id="activeCount">0</strong></article>
+      <article><span>Expiring soon</span><strong id="soonCount">0</strong></article>
+      <article><span>Estimated value</span><strong id="valueTotal">₹0</strong></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>Add an item</h2>
+          <p>Store only what helps you find, maintain or claim it.</p>
+        </div>
+        <button id="clearButton" class="link-danger" type="button">Clear all</button>
+      </div>
+      <form id="itemForm" novalidate>
+        <div class="grid">
+          <label>Item name<input id="name" name="name" required maxlength="80" placeholder="e.g. Samsung refrigerator"></label>
+          <label>Category
+            <select id="category" name="category">
+              <option>Appliance</option><option>Electronics</option><option>Furniture</option><option>Vehicle</option><option>Other</option>
+            </select>
+          </label>
+          <label>Purchase date<input id="purchaseDate" name="purchaseDate" type="date" required></label>
+          <label>Warranty until<input id="warrantyDate" name="warrantyDate" type="date"></label>
+          <label>Amount paid (₹)<input id="amount" name="amount" type="number" min="0" max="100000000" step="0.01" placeholder="Optional"></label>
+          <label>Location<input id="location" name="location" maxlength="80" placeholder="e.g. bedroom shelf"></label>
+        </div>
+        <label>Notes<textarea id="notes" name="notes" rows="3" maxlength="240" placeholder="Model, service centre, invoice note (no full card numbers)."></textarea></label>
+        <button class="primary" type="submit">Save item</button>
+        <p id="formError" class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search item, category or location" aria-label="Search inventory">
+        <select id="statusFilter" aria-label="Filter by warranty status">
+          <option value="all">All statuses</option><option value="active">Warranty active</option><option value="soon">Expiring within 30 days</option><option value="expired">Warranty expired</option><option value="none">No warranty date</option>
+        </select>
+      </div>
+      <div id="emptyState" class="empty">No items yet. Add your first household item above.</div>
+      <div id="list" class="list" aria-live="polite"></div>
+    </section>
+
+    <footer>Runs locally in this browser. Do not store passwords, full card numbers or sensitive identity documents.</footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
