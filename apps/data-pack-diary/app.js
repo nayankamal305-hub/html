@@ -1,0 +1,11 @@
+import {cleanPlan,daysLeft,status,summary} from "./logic.mjs";
+const KEY="data-pack-diary:v1";let plans=JSON.parse(localStorage.getItem(KEY)||"[]");let filter="all";
+const $=s=>document.querySelector(s);const money=n=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(n);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function save(){localStorage.setItem(KEY,JSON.stringify(plans));render();}
+function render(){const s=summary(plans);$("#total").textContent=s.total;$("#soon").textContent=s.soon;$("#urgent").textContent=s.urgent;$("#spend").textContent=money(s.spend);const visible=plans.filter(p=>filter==="all"||status(p)===filter).sort((a,b)=>daysLeft(a)-daysLeft(b));$("#empty").textContent=visible.length?"":"No matching plans.";$("#list").innerHTML=visible.map(p=>{const st=status(p),d=daysLeft(p);const label=d<0?Math.abs(d)+" days overdue":d===0?"Expires today":d+" days left";return ["<article class='item'><div><strong>",esc(p.name),"</strong><div class='meta'>",esc(p.provider)," • ",money(p.amount)," • ",p.validity," days</div><div class='meta'>",label,(p.autoRenew?" • auto-renew":""),"</div></div><div class='actions'><span class='badge ",st,"'>",st,"</span><button class='danger' data-id='",p.id,"' aria-label='Delete ",esc(p.name),"'>Delete</button></div></article>"].join("");}).join("");}
+$("#planForm").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.currentTarget);plans.push(cleanPlan({name:f.get("name"),provider:f.get("provider"),amount:f.get("amount"),started:f.get("started"),validity:f.get("validity"),autoRenew:f.get("autoRenew")==="on"}));e.currentTarget.reset();e.currentTarget.querySelector("[name=validity]").value=28;save();});
+$("#filter").addEventListener("change",e=>{filter=e.target.value;render();});
+$("#list").addEventListener("click",e=>{const id=e.target.dataset.id;if(id){plans=plans.filter(p=>p.id!==id);save();}});
+$("#exportBtn").addEventListener("click",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(plans,null,2)],{type:"application/json"}));a.download="data-pack-diary-backup.json";a.click();});
+render();
