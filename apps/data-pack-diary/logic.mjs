@@ -1,0 +1,7 @@
+export const DAY=86400000;
+export function cleanPlan(input){const name=String(input.name??"").trim().slice(0,60);const provider=String(input.provider??"").trim().slice(0,40);const amount=Math.max(0,Number(input.amount)||0);const started=String(input.started??"");const validity=Math.max(1,Math.floor(Number(input.validity)||1));const autoRenew=Boolean(input.autoRenew);return {id:String(input.id||Date.now()+Math.random()),name,provider,amount,started,validity,autoRenew};}
+export function expiryDate(plan){const d=new Date(plan.started+"T00:00:00");d.setDate(d.getDate()+plan.validity);return d;}
+export function daysLeft(plan,today=new Date()){const t=new Date(today.getFullYear(),today.getMonth(),today.getDate());return Math.ceil((expiryDate(plan)-t)/DAY);}
+export function status(plan,today=new Date()){const n=daysLeft(plan,today);if(n<0)return "expired";if(n<=2)return "urgent";if(n<=7)return "soon";return "active";}
+export function totalSpend(plans){return plans.reduce((s,p)=>s+p.amount,0);}
+export function summary(plans,today=new Date()){return {total:plans.length,urgent:plans.filter(p=>status(p,today)==="urgent").length,soon:plans.filter(p=>status(p,today)==="soon").length,expired:plans.filter(p=>status(p,today)==="expired").length,spend:totalSpend(plans)};}
