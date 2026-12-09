@@ -1,0 +1,6 @@
+export function parseDate(value){const [y,m,d]=String(value).split('-').map(Number);return new Date(y,m-1,d)}
+export function daysUntil(dateValue,today=new Date()){if(!dateValue)return null;const a=parseDate(dateValue),b=new Date(today.getFullYear(),today.getMonth(),today.getDate());return Math.ceil((a-b)/86400000)}
+export function warrantyStatus(dateValue,today=new Date()){if(!dateValue)return 'none';const days=daysUntil(dateValue,today);if(days<0)return 'expired';if(days<=30)return 'soon';return 'active'}
+export function safeAmount(value){const amount=Number(value);return Number.isFinite(amount)&&amount>=0?amount:0}
+export function filterItems(items,query,status,today=new Date()){const needle=String(query||'').trim().toLowerCase();return items.filter(item=>{const hay=[item.name,item.category,item.location,item.notes].join(' ').toLowerCase();const matchesText=!needle||hay.includes(needle);const matchesStatus=status==='all'||warrantyStatus(item.warrantyDate,today)===status;return matchesText&&matchesStatus})}
+export function summarize(items,today=new Date()){return {total:items.length,active:items.filter(x=>warrantyStatus(x.warrantyDate,today)==='active').length,soon:items.filter(x=>warrantyStatus(x.warrantyDate,today)==='soon').length,value:items.reduce((sum,x)=>sum+safeAmount(x.amount),0)}}
