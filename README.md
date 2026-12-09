@@ -11,6 +11,7 @@ Small, privacy-first tools. Everything runs offline in the browser; nothing leav
 | Document Expiry Tracker | [apps/document-expiry-tracker](./apps/document-expiry-tracker/) |
 | Emergency Info Card | [apps/emergency-info-card](./apps/emergency-info-card/) |
 | FeeFlow | [apps/feeflow](./apps/feeflow/) |
+| HomeVault | [apps/homevault](./apps/homevault/) |
 | Khata Lite | [apps/khata-lite](./apps/khata-lite/) |
 | Ration Budget Planner | [apps/ration-budget-planner](./apps/ration-budget-planner/) |
 | SettleMate | [apps/settlemate](./apps/settlemate/) |
