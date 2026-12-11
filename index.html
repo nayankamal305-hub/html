@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kamal's Apps</title>
+<meta name="description" content="Small, privacy-first browser apps for bills, budgets, documents, UPI safety and daily household tasks. Free, offline and no account needed.">
+<meta name="theme-color" content="#0f172a">
 <style>
   :root { color-scheme: light dark; }
   * { box-sizing: border-box; }
@@ -29,12 +31,32 @@
   a.card h2 { font-size: 1.05rem; margin: 0 0 .3rem; }
   a.card p { margin: 0; font-size: .9rem; opacity: .75; }
   footer { margin-top: 2.5rem; font-size: .85rem; opacity: .6; }
+  .search { margin: 0 0 1.5rem; }
+  .search input {
+    width: 100%; padding: .7rem .9rem; font: inherit;
+    color: inherit; background: color-mix(in srgb, currentColor 6%, transparent);
+    border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    border-radius: 10px;
+  }
+  .search input:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  .count { margin: .5rem 0 0; font-size: .85rem; opacity: .65; min-height: 1.2em; }
+  .empty { margin: 0; font-size: .95rem; opacity: .7; }
+  a.card[hidden] { display: none; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
 </style>
 </head>
 <body>
 <h1>Kamal's Apps</h1>
 <p class="sub">Small, privacy-first tools. Everything runs offline in your browser; nothing leaves your device.</p>
-<div class="grid">
+<form class="search" id="search-form" role="search" onsubmit="return false">
+  <label class="sr-only" for="q">Search apps</label>
+  <input id="q" type="search" placeholder="Search apps — try &quot;bill&quot;, &quot;UPI&quot; or &quot;बिल&quot;" autocomplete="off" spellcheck="false">
+  <p class="count" id="count" aria-live="polite"></p>
+</form>
+<div class="grid" id="apps">
   <a class="card" href="apps/bill-buddy/">
     <h2>Bill Buddy</h2>
     <p>घर का बिजली बिल बाँटें — split a household electricity bill, offline and Hindi-first.</p>
@@ -101,5 +123,39 @@
   </a>
 </div>
 <footer>All apps are free and work without an account.</footer>
+<p class="empty" id="empty" hidden>No app matches that search.</p>
+<script>
+(function () {
+  var input = document.getElementById('q');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#apps a.card'));
+  var empty = document.getElementById('empty');
+  var count = document.getElementById('count');
+  function tokens(value) {
+    return value.toLowerCase().replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+  }
+  var index = cards.map(function (card) {
+    return { el: card, text: card.textContent.toLowerCase().replace(/\s+/g, ' ') };
+  });
+  function apply(query) {
+    var words = tokens(query);
+    var shown = 0;
+    index.forEach(function (item) {
+      var match = words.every(function (w) { return item.text.indexOf(w) !== -1; });
+      item.el.hidden = !match;
+      if (match) shown += 1;
+    });
+    empty.hidden = shown !== 0;
+    count.textContent = words.length ? shown + ' of ' + cards.length + ' apps' : '';
+    return shown;
+  }
+  input.addEventListener('input', function () { apply(input.value); });
+  input.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') { input.value = ''; apply(''); }
+  });
+  document.getElementById('search-form').addEventListener('submit', function (event) {
+    event.preventDefault();
+  });
+})();
+</script>
 </body>
 </html>

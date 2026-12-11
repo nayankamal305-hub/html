@@ -25,6 +25,7 @@ jobs:
       - name: Run every app's tests
         run: |
           set -e
+          node tests/index-search.test.mjs
           for d in apps/*/; do
             if [ -f "$d/package.json" ] && grep -q '"test"' "$d/package.json"; then
               echo "== $d"
