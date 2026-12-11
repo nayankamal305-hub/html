@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict'; import {attendancePercent,attendanceStatus,nextOccurrence,todayCount,summary} from './logic.mjs';
+const now=new Date('2026-12-11T09:00:00'); const c=[{day:5,start:'10:00',held:4,attended:3},{day:1,start:'12:00',held:2,attended:1}];
+assert.equal(attendancePercent(4,3),75); assert.equal(attendanceStatus(64),'risk'); assert.equal(attendanceStatus(70),'watch'); assert.equal(attendanceStatus(80),'safe'); assert.equal(nextOccurrence(5,'10:00',now).toISOString(),'2026-12-11T10:00:00.000Z'); assert.equal(todayCount(c,5),1); assert.deepEqual(summary(c),{classes:2,held:6,attended:4,percent:67,status:'watch'}); console.log('7 ClassTrack checks passed');
