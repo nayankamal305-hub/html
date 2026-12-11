@@ -1,0 +1,6 @@
+export function normaliseClass(input){return {id:String(input.id||crypto.randomUUID()),name:String(input.name||'').trim().slice(0,80),day:Number(input.day),start:String(input.start||''),end:String(input.end||''),room:String(input.room||'').trim().slice(0,40),teacher:String(input.teacher||'').trim().slice(0,60),attended:Number(input.attended||0),held:Number(input.held||0)}}
+export function attendancePercent(held,attended){return held<=0?0:Math.round((attended/held)*100)}
+export function attendanceStatus(percent){return percent>=75?'safe':percent>=65?'watch':'risk'}
+export function nextOccurrence(day,start,from=new Date()){const d=new Date(from);const delta=(day-d.getDay()+7)%7;d.setDate(d.getDate()+delta);const [h,m]=start.split(':').map(Number);d.setHours(h||0,m||0,0,0);if(d<from)d.setDate(d.getDate()+7);return d}
+export function todayCount(classes,day=new Date().getDay()){return classes.filter(c=>c.day===day).length}
+export function summary(classes){const totalHeld=classes.reduce((s,c)=>s+c.held,0), totalAttended=classes.reduce((s,c)=>s+c.attended,0);const pct=attendancePercent(totalHeld,totalAttended);return {classes:classes.length,held:totalHeld,attended:totalAttended,percent:pct,status:attendanceStatus(pct)}}
