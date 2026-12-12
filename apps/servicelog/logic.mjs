@@ -1,0 +1,5 @@
+export function normalizeRecord(input){const name=String(input.name||'').trim().slice(0,80);const vehicle=String(input.vehicle||'').trim().slice(0,80);const date=String(input.date||'');const odometer=Number(input.odometer);const cost=Math.max(0,Number(input.cost)||0);const nextDueKm=Math.max(0,Number(input.nextDueKm)||0);return {id:input.id||crypto.randomUUID(),name,vehicle,date,odometer,cost,nextDueKm,notes:String(input.notes||'').trim().slice(0,240)}}
+export function nextDue(record){return record.odometer+record.nextDueKm}
+export function dueStatus(record,currentOdometer){if(!record.nextDueKm)return 'No interval';const remaining=nextDue(record)-currentOdometer;if(remaining<=0)return 'Due now';if(remaining<=200)return 'Due soon';return 'Planned'}
+export function summarize(records){const total=records.reduce((s,r)=>s+r.cost,0);const vehicles=new Set(records.map(r=>r.vehicle).filter(Boolean)).size;return {count:records.length,total,vehicles}}
+export function searchRecords(records,q){const term=String(q||'').toLowerCase().trim();return term?records.filter(r=>[r.name,r.vehicle,r.notes].some(v=>v.toLowerCase().includes(term))):records}
