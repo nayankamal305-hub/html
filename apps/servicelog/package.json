@@ -1,0 +1,1 @@
+{"name":"servicelog","private":true,"type":"module","scripts":{"test":"node logic.test.mjs"}}
