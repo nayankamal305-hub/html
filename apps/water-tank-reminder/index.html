@@ -20,4 +20,11 @@
 <section class="card"><div class="toolbar"><h2>Upcoming</h2><button id="clearBtn" class="ghost" type="button">Clear all</button></div><div id="stats" class="stats"></div><div id="list" class="list"></div></section>
 </main>
 <script src="app.js"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("../../sw.js").catch(function () {});
+    });
+  }
+</script>
 </body></html>

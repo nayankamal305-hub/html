@@ -26,8 +26,13 @@ Small, privacy-first tools. Everything runs offline in the browser; nothing leav
 ## How publishing works
 
 `main` is the single deploy source. `.github/workflows/deploy-gallery.yml` runs every
-app's tests, assembles `index.html` + `apps/` and deploys it to GitHub Pages. Each app
-is served at `/html/apps/<app>/`.
+app's tests, assembles `index.html`, `sw.js` and `apps/` and deploys it to GitHub Pages.
+Each app is served at `/html/apps/<app>/`.
+
+`sw.js` is one shared service worker for the whole gallery. Pages are fetched from the
+network first and kept in the cache as the offline fallback, so a page you opened once
+still works without a network. Bump `CACHE_NAME` in `sw.js` when old cached copies must
+be thrown away.
 
 To publish a new app: add `apps/<app>/` to `main` (merge its build branch) and push.
 The old per-branch `deploy-<app>.yml` workflows are retired: they deployed one app as

@@ -89,5 +89,12 @@
     <footer><span>UPI Suraksha Check</span><span data-i18n="footerPrivacy">आपकी जाँच आपके डिवाइस पर रहती है • कोई डेटा अपलोड नहीं होता</span><a href="./README.md" target="_blank" rel="noopener noreferrer">About</a></footer>
   </main>
   <script type="module" src="./app.js"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("../../sw.js").catch(function () {});
+    });
+  }
+</script>
 </body>
 </html>

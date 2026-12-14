@@ -50,5 +50,12 @@
       <p class="small">Offline-first demo • No account • No analytics • No data storage</p>
     </footer>
   </main>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("../../sw.js").catch(function () {});
+    });
+  }
+</script>
 </body>
 </html>

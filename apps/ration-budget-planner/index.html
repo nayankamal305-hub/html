@@ -51,5 +51,12 @@
     <footer class="footer">डेटा इसी device के browser में save होता है। कोई account या server storage नहीं।</footer>
   </main>
   <script type="module" src="./app.js"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("../../sw.js").catch(function () {});
+    });
+  }
+</script>
 </body>
 </html>

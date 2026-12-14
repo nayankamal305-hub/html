@@ -27,6 +27,7 @@ jobs:
           set -e
           node tests/index-search.test.mjs
           node tests/app-manifests.test.mjs
+          node tests/offline.test.mjs
           for d in apps/*/; do
             if [ -f "$d/package.json" ] && grep -q '"test"' "$d/package.json"; then
               echo "== $d"
@@ -45,7 +46,7 @@ jobs:
       - name: Assemble site (index + all apps, no test files)
         run: |
           mkdir _site
-          cp index.html _site/
+          cp index.html sw.js _site/
           cp -r apps _site/apps
           find _site -name '*.test.js' -delete
           find _site -name 'package.json' -delete

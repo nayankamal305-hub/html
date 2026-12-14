@@ -63,4 +63,11 @@ $('exportBtn').addEventListener('click',()=>{if(!entries.length){alert('There ar
 months();render();
 })();
 </script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("../../sw.js").catch(function () {});
+    });
+  }
+</script>
 </body></html>
