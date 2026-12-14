@@ -1,0 +1,4 @@
+export function daysUntil(date,today=new Date()){if(!date)return null;const d=new Date(date+"T00:00:00"),t=new Date(today);t.setHours(0,0,0,0);return Number.isNaN(d.getTime())?null:Math.ceil((d-t)/86400000)}
+export function statusFor(item,today=new Date()){const d=daysUntil(item.expiry,today);if(d===null)return"none";if(d<0)return"expired";if(d<=3)return"urgent";if(d<=7)return"soon";return"fresh"}
+export function summary(items,today=new Date()){return items.reduce((a,i)=>{a.total++;a[statusFor(i,today)]++;return a},{total:0,expired:0,urgent:0,soon:0,fresh:0,none:0})}
+export function filterItems(items,q,filter){q=(q||"").toLowerCase();return items.filter(i=>(!q||((i.name+" "+i.category+" "+i.note).toLowerCase().includes(q)))&&(!filter||statusFor(i)===filter))}
