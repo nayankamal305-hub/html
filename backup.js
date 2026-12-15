@@ -58,6 +58,10 @@
     return keys.length;
   }
 
+  function plural(count, word) {
+    return count + " " + word + (count === 1 ? "" : "s");
+  }
+
   function fileName(date) {
     var d = date || new Date();
     function pad(n) { return n < 10 ? "0" + n : String(n); }
@@ -95,7 +99,7 @@
       return;
     }
     var size = summarize(payload);
-    box.textContent = payload.entries + " saved items, about " +
+    box.textContent = plural(payload.entries, "saved item") + ", about " +
       Math.max(1, Math.round(size.bytes / 1024)) + " KB.";
   }
 
@@ -114,7 +118,7 @@
     link.click();
     document.body.removeChild(link);
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-    setStatus("Saved " + payload.entries + " items to " + link.download + ".", "good");
+    setStatus("Saved " + plural(payload.entries, "item") + " to " + link.download + ".", "good");
   }
 
   var pending = null;
@@ -140,7 +144,7 @@
       }
       pending = payload;
       var size = summarize(payload);
-      $("preview").textContent = size.entries + " items, about " +
+      $("preview").textContent = plural(size.entries, "item") + ", about " +
         Math.max(1, Math.round(size.bytes / 1024)) + " KB, saved on " +
         (payload.exportedAt ? String(payload.exportedAt).slice(0, 10) : "an unknown date") + ".";
       $("restoreBtn").disabled = false;
@@ -157,7 +161,7 @@
       pending = null;
       $("restoreBtn").disabled = true;
       $("preview").textContent = "";
-      setStatus("Restored " + count + " items. Reload an app to see its data.", "good");
+      setStatus("Restored " + plural(count, "item") + ". Reload an app to see its data.", "good");
       showSummary();
     } catch (error) {
       setStatus(error.message, "warn");
