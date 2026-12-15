@@ -5,7 +5,7 @@
 // The network is always tried first for pages, so a new deploy shows up on the
 // next visit; the cache is the fallback. Bump CACHE_NAME when the shell changes
 // in a way that must invalidate old copies.
-const CACHE_NAME = "gallery-v1";
+const CACHE_NAME = "gallery-v2";
 const SHELL = ["./", "./index.html"];
 
 self.addEventListener("install", (event) => {
@@ -43,25 +43,18 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  if (request.mode === "navigate") {
-    // Pages: network first, cache only when offline.
-    event.respondWith(
-      fetch(request)
-        .then((response) => remember(request, response))
-        .catch(() =>
-          caches.match(request).then((cached) => cached || caches.match("./index.html"))
-        )
-    );
-    return;
-  }
-
-  // Files: answer from the cache, refresh the copy in the background.
+  // Everything goes to the network first, so a new deploy is what people get,
+  // and a page never runs new markup against an old script. The cache is only
+  // the offline copy.
   event.respondWith(
-    caches.match(request).then((cached) => {
-      const network = fetch(request)
-        .then((response) => remember(request, response))
-        .catch(() => cached);
-      return cached || network;
-    })
+    fetch(request)
+      .then((response) => remember(request, response))
+      .catch(() =>
+        caches.match(request).then((cached) => {
+          if (cached) return cached;
+          if (request.mode === "navigate") return caches.match("./index.html");
+          return Response.error();
+        })
+      )
   );
 });
