@@ -29,6 +29,11 @@ Small, privacy-first tools. Everything runs offline in the browser; nothing leav
 app's tests, assembles `index.html`, `sw.js` and `apps/` and deploys it to GitHub Pages.
 Each app is served at `/html/apps/<app>/`.
 
+`backup.html` saves everything the apps keep in this browser into one JSON file and
+restores it again, for a phone change or cleared browser data. It is linked from the
+gallery footer, and the gallery itself now has a manifest and icons so it can be added
+to a home screen.
+
 `sw.js` is one shared service worker for the whole gallery. Pages are fetched from the
 network first and kept in the cache as the offline fallback, so a page you opened once
 still works without a network. Bump `CACHE_NAME` in `sw.js` when old cached copies must

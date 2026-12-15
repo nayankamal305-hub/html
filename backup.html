@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Backup and restore - Kamal's Apps</title>
+<meta name="description" content="Save a copy of everything your apps keep in this browser, and restore it later.">
+<meta name="theme-color" content="#0f172a">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    margin: 0; padding: 2rem 1rem 3rem;
+    max-width: 640px; margin-inline: auto;
+    line-height: 1.5;
+  }
+  h1 { font-size: 1.5rem; margin: 0 0 .25rem; }
+  .sub { opacity: .75; margin: 0 0 1.5rem; }
+  .card {
+    border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+    border-radius: 12px; padding: 1rem 1.1rem; margin-bottom: 1rem;
+  }
+  .card h2 { font-size: 1.05rem; margin: 0 0 .4rem; }
+  .card p { margin: 0 0 .8rem; font-size: .92rem; opacity: .8; }
+  .btn {
+    font: inherit; font-size: .92rem; padding: .55rem 1rem; border-radius: 10px;
+    border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+    background: transparent; color: inherit; cursor: pointer;
+  }
+  .btn.primary { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+  .btn.primary:hover { background: #1e40af; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .btn:focus-visible, input:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  input[type="file"] { font: inherit; font-size: .88rem; max-width: 100%; }
+  .status { min-height: 1.4em; font-size: .9rem; margin: .2rem 0 1.25rem; }
+  .status.good { color: #15803d; }
+  .status.warn { color: #b45309; }
+  .preview { font-size: .85rem; opacity: .75; margin: .5rem 0 .8rem; min-height: 1.2em; }
+  .back { font-size: .9rem; }
+  a { color: inherit; }
+  footer { margin-top: 2rem; font-size: .85rem; opacity: .6; }
+</style>
+</head>
+<body>
+<h1>Backup and restore</h1>
+<p class="sub">Every app here keeps its data in this browser only. Save a copy before you change phones, clear browser data or reinstall.</p>
+
+<section class="card">
+  <h2>Save a backup</h2>
+  <p id="current">Checking what is stored…</p>
+  <button class="btn primary" id="exportBtn" type="button">Download backup file</button>
+</section>
+
+<section class="card">
+  <h2>Restore from a file</h2>
+  <p>Pick a backup file you saved earlier. Restoring replaces the saved data in this browser.</p>
+  <input type="file" id="fileInput" accept="application/json,.json" aria-label="Backup file">
+  <p class="preview" id="preview"></p>
+  <button class="btn" id="restoreBtn" type="button" disabled>Restore this backup</button>
+</section>
+
+<p class="status" id="status" role="status" aria-live="polite"></p>
+
+<p class="back"><a href="./">&larr; All apps</a></p>
+<footer>The backup file is created on your device and never uploaded anywhere.</footer>
+
+<script src="./backup.js"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js").catch(function () {});
+    });
+  }
+</script>
+</body>
+</html>

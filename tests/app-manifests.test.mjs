@@ -73,6 +73,40 @@ for (const app of apps) {
   }
 }
 
+
+// --- the gallery itself ---------------------------------------------------
+const rootManifestPath = path.join(root, 'manifest.webmanifest');
+if (!fs.existsSync(rootManifestPath)) {
+  problems.push('gallery root: no manifest.webmanifest');
+} else {
+  let rootManifest;
+  try {
+    rootManifest = JSON.parse(fs.readFileSync(rootManifestPath, 'utf8'));
+  } catch (error) {
+    problems.push(`gallery root: manifest is not valid JSON (${error.message})`);
+  }
+  if (rootManifest) {
+    for (const field of ['name', 'short_name', 'start_url', 'display', 'theme_color']) {
+      if (!rootManifest[field]) problems.push(`gallery root: manifest is missing ${field}`);
+    }
+    const rootIcons = new Map();
+    for (const icon of rootManifest.icons || []) {
+      const file = path.join(root, (icon.src || '').replace(/^\.?\//, ''));
+      if (!fs.existsSync(file)) { problems.push(`gallery root: icon file ${icon.src} does not exist`); continue; }
+      const size = pngSize(file);
+      if (!size) { problems.push(`gallery root: ${icon.src} is not a PNG`); continue; }
+      rootIcons.set(size.width, icon.src);
+    }
+    for (const need of [192, 512]) {
+      if (!rootIcons.has(need)) problems.push(`gallery root: no ${need}x${need} PNG icon`);
+    }
+    const rootHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    if (!/<link[^>]+rel=["']manifest["']/i.test(rootHtml)) problems.push('gallery root: index.html does not link the manifest');
+    if (!/<link[^>]+rel=["']apple-touch-icon["']/i.test(rootHtml)) problems.push('gallery root: index.html has no apple-touch-icon');
+  }
+}
+console.log('checked gallery root');
+
 for (const app of apps) console.log(`checked ${app}`);
 if (problems.length) {
   console.error(`\n${problems.length} problem(s):`);

@@ -18,7 +18,7 @@ for (const hook of ['install', 'activate', 'fetch']) {
 check('sw.js names a cache version', /const CACHE_NAME = "[^"]+";/.test(sw));
 check('sw.js tries the network before the cache for pages', /request\.mode === "navigate"/.test(sw));
 
-const pages = [{ file: 'index.html', depth: 0 }];
+const pages = [{ file: 'index.html', depth: 0 }, { file: 'backup.html', depth: 0 }];
 for (const app of fs.readdirSync(path.join(root, 'apps'))) {
   const dir = path.join(root, 'apps', app);
   if (fs.statSync(dir).isDirectory() && fs.existsSync(path.join(dir, 'index.html'))) {
