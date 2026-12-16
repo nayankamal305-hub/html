@@ -53,7 +53,7 @@ check('summary counts entries and bytes', Backup.summarize(payload).entries === 
 
 const target = store({ 'old:key': 'gone' });
 const restored = Backup.apply(target, JSON.parse(JSON.stringify(payload)));
-check('apply restores every entry', restored === 3 && target._map.size === 4, `${restored} restored, ${target._map.size} keys now`);
+check('apply replaces old data and restores every entry', restored === 3 && target._map.size === 3 && !target._map.has('old:key'), `${restored} restored, ${target._map.size} keys now`);
 check('apply keeps values byte for byte', target.getItem('metermate:readings') === '[{"value":1234.5}]');
 
 
