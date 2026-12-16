@@ -29,6 +29,7 @@ jobs:
           node tests/app-manifests.test.mjs
           node tests/offline.test.mjs
           node tests/backup.test.mjs
+          node tests/a11y.test.mjs
           for d in apps/*/; do
             if [ -f "$d/package.json" ] && grep -q '"test"' "$d/package.json"; then
               echo "== $d"
