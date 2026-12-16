@@ -35,6 +35,7 @@ function store(initial = {}) {
     key: (i) => (i < map.size ? [...map.keys()][i] : null),
     getItem: (k) => (map.has(k) ? map.get(k) : null),
     setItem: (k, v) => { map.set(k, String(v)); },
+    removeItem: (k) => { map.delete(k); },
     _map: map
   };
 }
@@ -54,6 +55,24 @@ const target = store({ 'old:key': 'gone' });
 const restored = Backup.apply(target, JSON.parse(JSON.stringify(payload)));
 check('apply restores every entry', restored === 3 && target._map.size === 4, `${restored} restored, ${target._map.size} keys now`);
 check('apply keeps values byte for byte', target.getItem('metermate:readings') === '[{"value":1234.5}]');
+
+
+const rollbackStore = store({ 'existing:record': 'keep-me' });
+const originalSetItem = rollbackStore.setItem;
+rollbackStore.setItem = (key, value) => {
+  if (key === 'metermate:readings') throw new Error('simulated quota error');
+  originalSetItem(key, value);
+};
+let rollbackMessage = '';
+try {
+  Backup.apply(rollbackStore, payload);
+} catch (error) {
+  rollbackMessage = error.message;
+}
+check('failed restore rolls back previous browser data',
+  rollbackMessage.includes('previous browser data was restored') &&
+  rollbackStore._map.size === 1 && rollbackStore.getItem('existing:record') === 'keep-me',
+  rollbackMessage);
 
 const empty = Backup.collect(store());
 check('empty storage collects nothing', empty.entries === 0);
