@@ -40,7 +40,7 @@ jobs:
     needs: test
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -56,5 +56,16 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      # GitHub Pages sometimes answers the artifact lookup with a transient
+      # error ("Fetching artifact metadata failed"). One retry covers that.
+      # If the retry fails too, the job fails: the error is never swallowed.
       - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Wait for the Pages API before the retry
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 45
+      - name: Retry the deploy once
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
