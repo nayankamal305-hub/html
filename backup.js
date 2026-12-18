@@ -5,6 +5,15 @@
 
   var FORMAT = "kamal-apps-backup";
   var VERSION = 1;
+  var MAX_BACKUP_BYTES = 10 * 1024 * 1024;
+
+  function validateFileSize(file) {
+    if (!file || typeof file.size !== "number" || !isFinite(file.size) || file.size < 0) {
+      return "Choose a valid backup file.";
+    }
+    if (file.size > MAX_BACKUP_BYTES) return "Backup files must be 10 MB or smaller.";
+    return null;
+  }
 
   function collect(storage) {
     var data = {};
@@ -106,7 +115,9 @@
     validate: validate,
     summarize: summarize,
     apply: apply,
-    fileName: fileName
+    fileName: fileName,
+    MAX_BACKUP_BYTES: MAX_BACKUP_BYTES,
+    validateFileSize: validateFileSize
   };
 
   // --- page wiring -------------------------------------------------------
@@ -155,6 +166,14 @@
   var pending = null;
 
   function readFile(file) {
+    pending = null;
+    $("restoreBtn").disabled = true;
+    $("preview").textContent = "";
+    var sizeProblem = validateFileSize(file);
+    if (sizeProblem) {
+      setStatus(sizeProblem, "warn");
+      return;
+    }
     var reader = new FileReader();
     reader.onload = function () {
       var payload;
