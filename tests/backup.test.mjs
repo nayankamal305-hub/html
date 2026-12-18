@@ -27,6 +27,9 @@ vm.createContext(context);
 vm.runInContext(js, context);
 const Backup = context.AppsBackup;
 check('backup.js exposes its helpers', !!Backup && typeof Backup.collect === 'function');
+check('accepts a backup at the 10 MB limit', Backup.validateFileSize({ size: Backup.MAX_BACKUP_BYTES }) === null);
+check('rejects a backup larger than 10 MB before reading', /10 MB/.test(Backup.validateFileSize({ size: Backup.MAX_BACKUP_BYTES + 1 })));
+check('rejects a missing or invalid file size', typeof Backup.validateFileSize({}) === 'string');
 
 function store(initial = {}) {
   const map = new Map(Object.entries(initial));
