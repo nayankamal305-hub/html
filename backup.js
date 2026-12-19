@@ -52,8 +52,39 @@
     var problem = validate(payload);
     if (problem) throw new Error(problem);
     var keys = Object.keys(payload.data);
-    for (var i = 0; i < keys.length; i += 1) {
-      storage.setItem(keys[i], payload.data[keys[i]]);
+    var previous = {};
+    var previousKeys = [];
+    for (var i = 0; i < storage.length; i += 1) {
+      var existingKey = storage.key(i);
+      if (existingKey === null) continue;
+      previousKeys.push(existingKey);
+      previous[existingKey] = storage.getItem(existingKey);
+    }
+
+    try {
+      // A restore is a replacement, not a merge. Remove stale app data too.
+      for (var j = 0; j < previousKeys.length; j += 1) {
+        storage.removeItem(previousKeys[j]);
+      }
+      for (var k = 0; k < keys.length; k += 1) {
+        storage.setItem(keys[k], payload.data[keys[k]]);
+      }
+    } catch (error) {
+      // Best-effort rollback if quota/security errors interrupt the write.
+      try {
+        var currentKeys = [];
+        for (var n = 0; n < storage.length; n += 1) {
+          var currentKey = storage.key(n);
+          if (currentKey !== null) currentKeys.push(currentKey);
+        }
+        for (var m = 0; m < currentKeys.length; m += 1) storage.removeItem(currentKeys[m]);
+        for (var p = 0; p < previousKeys.length; p += 1) {
+          storage.setItem(previousKeys[p], previous[previousKeys[p]]);
+        }
+      } catch (rollbackError) {
+        throw new Error("Restore failed and automatic rollback was incomplete. Keep your original backup file. " + error.message);
+      }
+      throw new Error("Restore failed; your previous browser data was restored. " + error.message);
     }
     return keys.length;
   }
