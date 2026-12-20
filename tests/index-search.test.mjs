@@ -66,7 +66,7 @@ check('Hindi query matches', results.hindi.includes('bill-buddy'), results.hindi
 results.multi = search('offline tracker');
 const multiWordCards = cardEls.filter(c => !c.hidden);
 const everyMultiWordMatchContainsBothTerms = multiWordCards.every(c => {
-  const text = c.textContent.toLowerCase().replace(/\\s+/g, ' ');
+  const text = c.textContent.toLowerCase().replace(/\s+/g, ' ');
   return text.includes('offline') && text.includes('tracker');
 });
 check(
