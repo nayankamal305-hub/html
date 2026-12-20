@@ -64,7 +64,16 @@ results.hindi = search('बिल');
 check('Hindi query matches', results.hindi.includes('bill-buddy'), results.hindi.join(','));
 
 results.multi = search('offline tracker');
-check('multi-word query needs all words', results.multi.length >= 1 && results.multi.every(h => true), results.multi.join(','));
+const multiWordCards = cardEls.filter(c => !c.hidden);
+const everyMultiWordMatchContainsBothTerms = multiWordCards.every(c => {
+  const text = c.textContent.toLowerCase().replace(/\\s+/g, ' ');
+  return text.includes('offline') && text.includes('tracker');
+});
+check(
+  'multi-word query requires every term in every result',
+  results.multi.length > 0 && everyMultiWordMatchContainsBothTerms,
+  results.multi.join(',')
+);
 
 results.none = search('zzz');
 check('no match hides all', results.none.length === 0, results.none.length + ' shown');
