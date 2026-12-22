@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173d2b"><meta name="description" content="Offline crop expense notebook for Indian farmers. Track farm input costs and cost per acre privately.">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="../../icon-192.png">
+<title>Khet Ledger — crop expense notebook</title><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../../">Khet Ledger</a><span class="offline"><i></i> Works offline</span></div></header>
+<main class="wrap">
+<section class="intro"><p class="eyebrow">YOUR FARM, YOUR RECORDS</p><h1>Know what each crop costs.</h1><p>Record seeds, labour, irrigation and other expenses. See total spend and cost per acre — without a notebook or internet connection.</p></section>
+<section class="stats" aria-label="Expense summary"><article><span>Total recorded</span><strong id="total">₹0</strong></article><article><span>Entries</span><strong id="count">0</strong></article><article><span>Cost per acre</span><strong id="per-acre">—</strong></article></section>
+<div class="layout">
+<section class="panel"><div class="panel-head"><div><p class="eyebrow">NEW RECORD</p><h2>Add an expense</h2></div></div>
+<form id="entry-form">
+<label>Crop name<input name="crop" maxlength="60" placeholder="e.g. Wheat, Paddy, Mustard" required></label>
+<div class="two"><label>Category<select name="category"><option>Seeds</option><option>Fertilizer</option><option>Pesticide</option><option>Labour</option><option>Irrigation</option><option>Machinery</option><option>Transport</option><option>Other</option></select></label><label>Date<input name="date" type="date" required></label></div>
+<div class="two"><label>Amount (₹)<input name="amount" type="number" min="0.01" max="100000000" step="0.01" placeholder="1200" required></label><label>Land area (acres)<input name="acres" type="number" min="0.01" max="100000" step="0.01" placeholder="Optional"></label></div>
+<label>Note <span class="muted">(optional)</span><input name="note" maxlength="240" placeholder="Shop, supplier or details"></label>
+<button class="primary" type="submit">＋ Save expense</button><p id="form-message" class="message" role="status" aria-live="polite"></p>
+</form></section>
+<section class="panel records"><div class="panel-head"><div><p class="eyebrow">FIELD NOTEBOOK</p><h2>Recent expenses</h2></div><button id="export" class="secondary" type="button">Export CSV</button></div>
+<div class="toolbar"><label class="search-label"><span class="sr-only">Search expenses</span><input id="search" type="search" placeholder="Search crop, category or note"></label><select id="crop-filter" aria-label="Filter by crop"><option value="">All crops</option></select></div>
+<div id="empty" class="empty"><span class="empty-icon">🌱</span><strong>No expenses yet</strong><p>Add your first expense to start tracking crop costs.</p></div>
+<div class="table-wrap"><table><thead><tr><th>Crop / details</th><th>Date</th><th>Amount</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+</section></div>
+<section class="panel breakdown"><div class="panel-head"><div><p class="eyebrow">WHERE THE MONEY GOES</p><h2>Category breakdown</h2></div></div><div id="categories" class="category-list"><p class="muted">Add expenses to see your breakdown.</p></div></section>
+<section class="privacy"><strong>Private by design.</strong> Your records stay in this browser on this device. Export a CSV before changing phones or clearing browser data. This is a record-keeping tool, not an accounting or tax filing service.</section>
+<footer><button id="backup" class="text-button" type="button">Download JSON backup</button><span>·</span><button id="restore" class="text-button" type="button">Restore backup</button><input id="restore-file" type="file" accept="application/json,.json" hidden><span>·</span><button id="clear" class="text-button danger" type="button">Clear all data</button></footer>
+</main><script type="module" src="./app.js"></script>
+</body></html>

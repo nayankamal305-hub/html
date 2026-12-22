@@ -22,6 +22,7 @@ Small, privacy-first tools. Everything runs offline in the browser; nothing leav
 | Token Queue Board | [apps/token-queue-board](./apps/token-queue-board/) |
 | UPI Safety Checker | [apps/upi-safety-checker](./apps/upi-safety-checker/) |
 | UPI Suraksha Check | [apps/upi-suraksha-check](./apps/upi-suraksha-check/) |
+| Khet Ledger | [apps/khet-ledger](./apps/khet-ledger/) |
 
 ## How publishing works
 
