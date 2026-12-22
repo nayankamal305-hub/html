@@ -29,10 +29,15 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-function remember(request, response) {
+function remember(event, request, response) {
   if (!response || !response.ok) return response;
-  const copy = response.clone();
-  caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+  // Keep the cache write alive for the fetch event. Without waitUntil(), the
+  // worker may be stopped after returning the response but before put() ends,
+  // leaving a page that appeared to load successfully unavailable offline.
+  const cacheWrite = caches
+    .open(CACHE_NAME)
+    .then((cache) => cache.put(request, response.clone()));
+  event.waitUntil(cacheWrite.catch(() => {}));
   return response;
 }
 
@@ -48,7 +53,7 @@ self.addEventListener("fetch", (event) => {
   // the offline copy.
   event.respondWith(
     fetch(request)
-      .then((response) => remember(request, response))
+      .then((response) => remember(event, request, response))
       .catch(() =>
         caches.match(request).then((cached) => {
           if (cached) return cached;

@@ -28,6 +28,7 @@ jobs:
           node tests/index-search.test.mjs
           node tests/app-manifests.test.mjs
           node tests/offline.test.mjs
+          node tests/service-worker-cache.test.mjs
           node tests/backup.test.mjs
           node tests/a11y.test.mjs
           node tests/navigation.test.mjs
