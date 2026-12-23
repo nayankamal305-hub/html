@@ -1,0 +1,7 @@
+{
+  "name": "khata-lite",
+  "private": true,
+  "scripts": {
+    "test": "node khata.test.js"
+  }
+}

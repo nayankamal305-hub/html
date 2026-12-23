@@ -1,0 +1,57 @@
+const assert = require('node:assert/strict');
+const path = require('node:path');
+
+require(path.join(__dirname, 'khata.js'));
+const { validEntries, filterByMonth, sortNewest, totals, monthKeys, csv } = globalThis.Khata;
+
+// --- loading --------------------------------------------------------------
+const good = { id: 'a', kind: 'expense', amount: 250, category: 'Food', date: '2026-12-10', note: 'Groceries' };
+assert.deepEqual(validEntries([good]).length, 1);
+assert.deepEqual(validEntries('nope'), []);
+assert.deepEqual(validEntries(null), []);
+assert.deepEqual(validEntries([{ ...good, kind: 'transfer' }]), [], 'unknown kind is dropped');
+assert.deepEqual(validEntries([{ ...good, date: '10-12-2026' }]), [], 'bad date is dropped');
+assert.deepEqual(validEntries([{ ...good, amount: '250' }]), [], 'string amount is dropped');
+assert.deepEqual(validEntries([{ ...good, id: 7 }]), [], 'numeric id is dropped');
+
+// --- filtering and order --------------------------------------------------
+const entries = [
+  { id: 'a', kind: 'expense', amount: 250, category: 'Food', date: '2026-12-10', note: 'x' },
+  { id: 'b', kind: 'income', amount: 1200, category: 'Salary', date: '2026-11-05', note: 'y' },
+  { id: 'c', kind: 'expense', amount: 0.1, category: 'Travel', date: '2026-12-10', note: 'z' }
+];
+assert.deepEqual(filterByMonth(entries, '2026-12').map((e) => e.id), ['a', 'c']);
+assert.deepEqual(filterByMonth(entries, '2026-11').map((e) => e.id), ['b']);
+assert.deepEqual(filterByMonth(entries, 'all').map((e) => e.id), ['a', 'b', 'c']);
+assert.deepEqual(sortNewest(entries).map((e) => e.id), ['c', 'a', 'b'], 'newest first, same-day ties by id descending');
+assert.deepEqual(entries.map((e) => e.id), ['a', 'b', 'c'], 'sorting does not mutate the input');
+
+// --- totals ---------------------------------------------------------------
+assert.deepEqual(totals(entries), { income: 1200, expense: 250.1, balance: 949.9 });
+assert.deepEqual(totals([]), { income: 0, expense: 0, balance: 0 });
+assert.deepEqual(
+  totals([{ kind: 'expense', amount: 0.1 }, { kind: 'expense', amount: 0.2 }]),
+  { income: 0, expense: 0.3, balance: -0.3 },
+  'float addition stays at paise'
+);
+assert.deepEqual(
+  totals([{ kind: 'income', amount: 1000 }, { kind: 'expense', amount: 1000 }]),
+  { income: 1000, expense: 1000, balance: 0 }
+);
+
+// --- month list -----------------------------------------------------------
+assert.deepEqual(monthKeys(entries, '2026-12'), ['2026-12', '2026-11']);
+assert.deepEqual(monthKeys([], '2026-12'), ['2026-12'], 'current month always offered');
+assert.deepEqual(monthKeys([{ date: '2026-01-31' }], '2026-12'), ['2026-12', '2026-01']);
+
+// --- csv ------------------------------------------------------------------
+const text = csv(entries);
+const lines = text.split('\r\n');
+assert.equal(lines[0], '"Date","Type","Category","Note","Amount INR"');
+assert.equal(lines[1], '"2026-11-05","income","Salary","y","1200"');
+assert.equal(lines.length, 4, 'header plus three rows, oldest first');
+
+const tricky = csv([{ id: 'x', kind: 'expense', amount: 5, category: 'Food', date: '2026-12-01', note: 'Tea, "special" — 2' }]);
+assert.match(tricky, /"Tea, ""special"" — 2"/, 'commas and quotes are escaped');
+
+console.log('24 assertions passed');
