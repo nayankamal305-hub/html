@@ -1,6 +1,6 @@
 {
-  "name": "UPI Suraksha Check",
-  "short_name": "UPI Check",
+  "name": "UPI Safety Checker",
+  "short_name": "UPI Checker",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -19,5 +19,6 @@
       "type": "image/png",
       "purpose": "any"
     }
-  ]
+  ],
+  "description": "Check suspicious UPI messages and links locally on your device."
 }

@@ -75,6 +75,25 @@ for (const app of apps) {
     clashes.map(([name, w]) => `${name} (${w.fn} + ${w.lex})`).join(', '));
 }
 
+// 4. no two pages may share a title, or bookmarks, tabs and search results
+//    cannot be told apart (two apps once shipped with the same one).
+const titles = new Map();
+const titlePages = ['index.html', 'backup.html', ...apps.map((app) => path.join('apps', app, 'index.html'))];
+for (const page of titlePages) {
+  const file = path.join(root, page);
+  if (!fs.existsSync(file)) continue;
+  const html = fs.readFileSync(file, 'utf8');
+  const title = (html.match(/<title>([^<]*)<\/title>/i) || [])[1];
+  if (!title) continue;
+  const key = title.trim().toLowerCase();
+  if (titles.has(key)) {
+    check(`title "${title}" is unique`, false, `${titles.get(key)} and ${page}`);
+  } else {
+    titles.set(key, page);
+    check(`title "${title}" is unique`, true);
+  }
+}
+
 const failed = checks.filter((c) => !c.pass);
 for (const c of checks) {
   if (!c.pass) console.log(`FAIL  ${c.name}${c.detail ? `  (${c.detail})` : ''}`);
