@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 
 require(path.join(__dirname, 'khata.js'));
-const { validEntries, filterByMonth, sortNewest, totals, monthKeys, csv } = globalThis.Khata;
+const { validEntries, filterByMonth, sortNewest, totals, monthKeys, csv, replaceEntry } = globalThis.Khata;
 
 // --- loading --------------------------------------------------------------
 const good = { id: 'a', kind: 'expense', amount: 250, category: 'Food', date: '2026-12-10', note: 'Groceries' };
@@ -54,4 +54,17 @@ assert.equal(lines.length, 4, 'header plus three rows, oldest first');
 const tricky = csv([{ id: 'x', kind: 'expense', amount: 5, category: 'Food', date: '2026-12-01', note: 'Tea, "special" — 2' }]);
 assert.match(tricky, /"Tea, ""special"" — 2"/, 'commas and quotes are escaped');
 
-console.log('24 assertions passed');
+// --- editing an entry -----------------------------------------------------
+const list = [
+  { id: 'a', kind: 'expense', amount: 250, category: 'Food', date: '2026-12-10', note: 'x' },
+  { id: 'b', kind: 'income', amount: 1200, category: 'Salary', date: '2026-11-05', note: 'y' }
+];
+const edited = replaceEntry(list, 'a', { ...list[0], amount: 300, note: 'fixed' });
+assert.equal(edited[0].amount, 300);
+assert.equal(edited[0].note, 'fixed');
+assert.equal(edited[1], list[1], 'other entries are untouched');
+assert.equal(list[0].amount, 250, 'the original list is not mutated');
+assert.deepEqual(replaceEntry(list, 'missing', { id: 'missing' }), list, 'unknown id changes nothing');
+assert.equal(totals(edited).expense, 300);
+
+console.log('30 assertions passed');

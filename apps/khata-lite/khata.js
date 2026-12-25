@@ -64,7 +64,19 @@
       .join('\r\n');
   }
 
+  // Replace one entry in place; unknown ids leave the list untouched.
+  function replaceEntry(entries, id, item) {
+    var found = false;
+    var next = entries.map(function (x) {
+      if (x.id !== id) return x;
+      found = true;
+      return item;
+    });
+    return found ? next : entries.slice();
+  }
+
   global.Khata = {
+    replaceEntry: replaceEntry,
     validEntries: validEntries,
     filterByMonth: filterByMonth,
     sortNewest: sortNewest,
