@@ -21,9 +21,14 @@
     return entries.filter(function (x) { return x.date.slice(0, 7) === month; });
   }
 
+  // Newest day first. Two entries on the same day keep the order they were
+  // entered (createdAt), so adding one does not reshuffle the day. Entries
+  // saved before createdAt existed fall back to the id order.
   function sortNewest(rows) {
     return rows.slice().sort(function (a, b) {
-      return b.date.localeCompare(a.date) || b.id.localeCompare(a.id);
+      return b.date.localeCompare(a.date) ||
+        (b.createdAt || 0) - (a.createdAt || 0) ||
+        b.id.localeCompare(a.id);
     });
   }
 

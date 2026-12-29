@@ -26,6 +26,24 @@ assert.deepEqual(filterByMonth(entries, 'all').map((e) => e.id), ['a', 'b', 'c']
 assert.deepEqual(sortNewest(entries).map((e) => e.id), ['c', 'a', 'b'], 'newest first, same-day ties by id descending');
 assert.deepEqual(entries.map((e) => e.id), ['a', 'b', 'c'], 'sorting does not mutate the input');
 
+// --- same-day order -------------------------------------------------------
+const sameDay = [
+  { id: 'z', kind: 'expense', amount: 10, category: 'Food', date: '2026-12-10', createdAt: 1000 },
+  { id: 'a', kind: 'expense', amount: 20, category: 'Food', date: '2026-12-10', createdAt: 3000 },
+  { id: 'm', kind: 'expense', amount: 30, category: 'Food', date: '2026-12-10', createdAt: 2000 }
+];
+assert.deepEqual(sortNewest(sameDay).map((e) => e.id), ['a', 'm', 'z'], 'same day: last entered first');
+assert.deepEqual(
+  sortNewest([{ ...sameDay[0], createdAt: undefined }, sameDay[1], sameDay[2]]).map((e) => e.id),
+  ['a', 'm', 'z'],
+  'an entry saved before createdAt existed does not jump to the top'
+);
+assert.deepEqual(
+  sortNewest(replaceEntry(sameDay, 'm', { ...sameDay[2], amount: 35 })).map((e) => e.id),
+  ['a', 'm', 'z'],
+  'editing an entry keeps its place in the day'
+);
+
 // --- totals ---------------------------------------------------------------
 assert.deepEqual(totals(entries), { income: 1200, expense: 250.1, balance: 949.9 });
 assert.deepEqual(totals([]), { income: 0, expense: 0, balance: 0 });
@@ -67,4 +85,4 @@ assert.equal(list[0].amount, 250, 'the original list is not mutated');
 assert.deepEqual(replaceEntry(list, 'missing', { id: 'missing' }), list, 'unknown id changes nothing');
 assert.equal(totals(edited).expense, 300);
 
-console.log('30 assertions passed');
+console.log('32 assertions passed');
